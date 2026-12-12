@@ -4,6 +4,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { Home, Library, Mail, Sparkles, LogOut, Settings, Plus, X, Lock, Trash2, AlertTriangle, Star, Activity } from 'lucide-vue-next'
 import AdminPanel from '@/components/AdminPanel.vue'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
+import { siteShortTitle } from '@/config/site'
 
 const emit = defineEmits<{
   (e: 'openUpload'): void
@@ -116,7 +117,7 @@ onMounted(() => {
       >
         <Sparkles class="w-5 h-5 text-warm-400 group-hover:text-warm-300 transition-colors duration-300" />
         <span class="font-serif text-warm-100 tracking-[0.18em] text-sm hidden sm:inline">
-          小华星空
+          {{ siteShortTitle }}
         </span>
       </button>
       

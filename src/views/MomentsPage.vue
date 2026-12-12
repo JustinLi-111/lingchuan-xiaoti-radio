@@ -6,7 +6,8 @@ import NavBar from '@/components/NavBar.vue'
 import { useMoments } from '@/composables/useMoments'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
 import { useStarrySky } from '@/composables/useStarrySky'
-import { LINGCHUAN_AVATAR, XIAOHUA_AVATAR } from '@/lib/avatar'
+import { PARTNER_AVATAR, MAIN_AVATAR } from '@/lib/avatar'
+import { siteConfig, displayName } from '@/config/site'
 
 const router = useRouter()
 const { moments, loading, createMoment, deleteMoment, addComment, deleteComment } = useMoments()
@@ -78,8 +79,8 @@ const handleCreate = async () => {
   }
 
   isUploading.value = true
-  const author = isAdmin.value ? '灵川' : '小华'
-  const avatar = isAdmin.value ? LINGCHUAN_AVATAR : XIAOHUA_AVATAR
+  const author = isAdmin.value ? siteConfig.adminName : siteConfig.mainName
+  const avatar = isAdmin.value ? PARTNER_AVATAR : MAIN_AVATAR
   const result = await createMoment(content.value, selectedImages.value, author, avatar)
   isUploading.value = false
 
@@ -105,8 +106,8 @@ const handleCommentSubmit = async (momentId: number) => {
   if (!commentContent || !commentContent.trim()) return
 
   isSubmittingComment.value[momentId] = true
-  const author = isAdmin.value ? '灵川' : '小华'
-  const avatar = isAdmin.value ? LINGCHUAN_AVATAR : XIAOHUA_AVATAR
+  const author = isAdmin.value ? siteConfig.adminName : siteConfig.mainName
+  const avatar = isAdmin.value ? PARTNER_AVATAR : MAIN_AVATAR
   const result = await addComment(momentId, commentContent, author, avatar)
   isSubmittingComment.value[momentId] = false
 
@@ -212,13 +213,13 @@ onUnmounted(() => {
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-warm-500/30 shadow-[0_0_16px_-4px_rgba(245,166,35,0.6)]">
                   <img
-                    :src="moment.avatar || XIAOHUA_AVATAR"
+                    :src="moment.avatar || MAIN_AVATAR"
                     :alt="moment.author"
                     class="w-full h-full object-cover"
                   />
                 </div>
                 <div>
-                  <p class="text-warm-100 text-sm font-medium">{{ moment.author || '小华' }}</p>
+                  <p class="text-warm-100 text-sm font-medium">{{ displayName(moment.author) }}</p>
                   <p class="text-night-500 text-xs">{{ moment.date }}</p>
                 </div>
               </div>
@@ -322,7 +323,7 @@ onUnmounted(() => {
                 >
                   <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0">
                     <img
-                      :src="comment.avatar || XIAOHUA_AVATAR"
+                      :src="comment.avatar || MAIN_AVATAR"
                       :alt="comment.author"
                       class="w-full h-full object-cover"
                     />
@@ -330,7 +331,7 @@ onUnmounted(() => {
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
                       <span class="comment-star">✦</span>
-                      <span class="text-warm-300 text-xs font-medium">{{ comment.author || '小华' }}</span>
+                      <span class="text-warm-300 text-xs font-medium">{{ displayName(comment.author) }}</span>
                       <span class="text-night-600 text-xs">{{ comment.date }}</span>
                       <button
                         v-if="isAdmin"

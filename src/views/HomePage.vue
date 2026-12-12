@@ -8,6 +8,7 @@ import CommentSection from '@/components/CommentSection.vue'
 import UploadStoryModal from '@/components/UploadStoryModal.vue'
 import TogetherBar from '@/components/TogetherBar.vue'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
+import { siteConfig, siteTitle } from '@/config/site'
 
 const router = useRouter()
 const route = useRoute()
@@ -127,7 +128,7 @@ onMounted(async () => {
               "{{ currentStory.goodnightText }}"
             </p>
             <div class="mt-6">
-              <span class="text-night-400 text-sm">—— 灵川</span>
+              <span class="text-night-400 text-sm">—— {{ siteConfig.adminName }}</span>
             </div>
           </div>
         </section>
@@ -152,7 +153,7 @@ onMounted(async () => {
       <!-- 页脚 -->
       <footer class="max-w-4xl mx-auto pt-8 pb-4 text-center">
         <p class="text-night-600 text-xs tracking-widest">
-          小华星空广播站 · 每晚都在
+          {{ siteTitle }} · 每晚都在
         </p>
         <p class="text-night-700 text-xs mt-2">
           愿你每晚都有好梦 🌙

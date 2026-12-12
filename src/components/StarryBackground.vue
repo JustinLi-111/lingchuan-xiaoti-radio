@@ -5,7 +5,8 @@ import { useRealSky } from '@/composables/useRealSky'
 import { useWeather } from '@/composables/useWeather'
 import { useSkySnapshot } from '@/composables/useSkySnapshot'
 import { useTogether } from '@/composables/useTogether'
-import { CONSTELLATION_LINES, computeSky, moonLitPath, projectAltAz } from '@/lib/skyMath'
+import { CONSTELLATION_LINES, OBSERVER, computeSky, moonLitPath, projectAltAz } from '@/lib/skyMath'
+import { displayName } from '@/config/site'
 
 interface Star {
   x: number
@@ -39,7 +40,7 @@ const moonPlaque = computed(() => {
   const d = new Date(claim.at)
   const pad = (n: number) => String(n).padStart(2, '0')
   const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-  const who = claim.by === deviceId ? '你先看到的' : `${claim.byName}先看到的`
+  const who = claim.by === deviceId ? '你先看到的' : `${displayName(claim.byName)}先看到的`
   return `${day} · ${who}`
 })
 
@@ -56,7 +57,7 @@ const snapshotBanner = computed(() => {
   const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`
   const note = targetMeta.value.timeNote ?? ''
   return {
-    text: `这是 ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${hm} 的西安未央 · ${snapshotSky.value.moon.phaseName}`,
+    text: `这是 ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${hm} 的${OBSERVER.name} · ${snapshotSky.value.moon.phaseName}`,
     storyTitle: targetMeta.value.title,
     note,
   }
@@ -215,11 +216,11 @@ const skyLegend = computed(() => {
   const s = effectiveSky.value
   if (!s) return ''
   if (effectiveSunAlt.value > 2) {
-    return `未央 · ${weather.value.label} · 太阳高 ${Math.round(effectiveSunAlt.value)}°`
+    return `${OBSERVER.city} · ${weather.value.label} · 太阳高 ${Math.round(effectiveSunAlt.value)}°`
   }
   const m = s.moon
   const moonPart = m.visible ? `${m.phaseName} ${Math.round(m.illumination * 100)}%` : `${m.phaseName} 未升起`
-  return `未央 · ${moonPart} · 亮星 ${s.stars.length}`
+  return `${OBSERVER.city} · ${moonPart} · 亮星 ${s.stars.length}`
 })
 
 const realStars = computed(() =>
@@ -251,7 +252,7 @@ const constellationLines = computed(() => {
   })
 })
 
-/* ---------------- 天气：西安未央此刻的云、雨、雪 ---------------- */
+/* ---------------- 天气：河北工大廊坊校区此刻的云、雨、雪 ---------------- */
 const starLayerOpacity = computed(() => Math.max(0.4, starDim.value) * starVisibility.value)
 
 // 白天不画银河
@@ -460,7 +461,7 @@ onUnmounted(() => {
       />
     </div>
 
-    <!-- 真实星空：今夜西安未央头顶真正挂着的亮星 -->
+    <!-- 真实星空：今夜河北工大廊坊校区头顶真正挂着的亮星 -->
     <div class="real-sky" :style="{ opacity: starLayerOpacity }">
       <svg class="constellation-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
         <line
@@ -675,7 +676,7 @@ onUnmounted(() => {
       <div v-if="moonPlaque" class="moon-plaque">{{ moonPlaque }}</div>
     </div>
 
-    <!-- 天气：西安未央此刻的云、雨、雪 -->
+    <!-- 天气：河北工大廊坊校区此刻的云、雨、雪 -->
     <div v-if="showClouds" class="cloud-layer" :class="{ 'is-day': effectiveSunAlt > 4 }" :style="{ opacity: cloudOpacity }">
       <span
         v-for="(cloud, index) in visibleClouds"

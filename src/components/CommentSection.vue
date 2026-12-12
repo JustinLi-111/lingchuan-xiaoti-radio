@@ -3,7 +3,8 @@ import { ref, onMounted, watch, nextTick } from 'vue'
 import { Send, Heart, MessageCircle } from 'lucide-vue-next'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
 import type { Comment } from '@/composables/useSupabaseStories'
-import { LINGCHUAN_AVATAR, XIAOHUA_AVATAR } from '@/lib/avatar'
+import { PARTNER_AVATAR, MAIN_AVATAR } from '@/lib/avatar'
+import { siteConfig, displayName } from '@/config/site'
 
 const props = defineProps<{
   storyId: number
@@ -26,8 +27,8 @@ const handleSubmit = async () => {
   
   isSubmitting.value = true
   
-  const author = isAdmin.value ? '灵川' : '小华'
-  const avatar = isAdmin.value ? LINGCHUAN_AVATAR : XIAOHUA_AVATAR
+  const author = isAdmin.value ? siteConfig.adminName : siteConfig.mainName
+  const avatar = isAdmin.value ? PARTNER_AVATAR : MAIN_AVATAR
   const result = await submitToSupabase(props.storyId, newComment.value.trim(), author, avatar)
   
   if (result) {
@@ -121,7 +122,7 @@ onMounted(() => {
           <!-- 头像 -->
           <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-warm-500/30">
             <img
-              :src="comment.avatar || XIAOHUA_AVATAR"
+              :src="comment.avatar || MAIN_AVATAR"
               :alt="comment.author"
               class="w-full h-full object-cover"
             />
@@ -130,7 +131,7 @@ onMounted(() => {
           <!-- 评论内容 -->
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-2">
-              <span class="text-warm-200 text-sm font-medium">{{ comment.author || '小华' }}</span>
+              <span class="text-warm-200 text-sm font-medium">{{ displayName(comment.author) }}</span>
               <span class="text-night-500 text-xs">{{ comment.createdAt }}</span>
             </div>
             <p class="text-night-200 text-sm leading-relaxed break-words">

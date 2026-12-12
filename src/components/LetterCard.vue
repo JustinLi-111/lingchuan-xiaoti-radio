@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Eye } from 'lucide-vue-next'
 import type { Letter } from '@/composables/useSupabaseStories'
+import { displayName } from '@/config/site'
 
 const props = defineProps<{
   letter: Letter
@@ -39,7 +40,7 @@ const handleClick = () => {
             :alt="letter.author"
             class="w-6 h-6 rounded-full object-cover border border-warm-500/30 shadow-[0_0_10px_-3px_rgba(245,166,35,0.7)]"
           />
-          <span v-else class="text-warm-400 text-xs">{{ letter.author || '小华' }}</span>
+          <span v-else class="text-warm-400 text-xs">{{ displayName(letter.author) }}</span>
           <span class="text-night-600 text-[10px] tracking-[0.2em]">·</span>
           <span class="text-night-500 text-[10px] tracking-[0.18em] truncate">{{ letter.date }}</span>
         </div>

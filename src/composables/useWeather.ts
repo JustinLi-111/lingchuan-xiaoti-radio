@@ -2,7 +2,7 @@ import { ref, computed, onMounted } from 'vue'
 import { OBSERVER } from '@/lib/skyMath'
 
 /**
- * 对方的天气：西安未央区。
+ * 对方的天气：廊坊（河北工业大学廊坊校区）。
  * 用 Open-Meteo 免费接口，半小时缓存一次；失败就静默降级为晴朗夜空。
  */
 

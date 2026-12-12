@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { supabase } from '@/lib/supabase'
+import { siteConfig } from '@/config/site'
 
 /**
  * 双人互动：在线陪伴 + 抢月亮 + 望远镜光点（只服务两台设备，所以用轮询而不是 WebSocket）。
@@ -52,11 +53,27 @@ const readDeviceId = () => {
 
 export const deviceId = readDeviceId()
 
-/** 自己是谁：'小华' 或 '哥哥'，第一次使用时在互动条上选一次 */
-export const myName = ref(localStorage.getItem(NAME_KEY) || '')
-export const setMyName = (name: string) => {
-  myName.value = name
-  localStorage.setItem(NAME_KEY, name)
+/** 身份用角色表示：'main' 是网站主体人物，'partner' 是对方；名字统一取自配置文件 */
+export type IdentityRole = 'main' | 'partner'
+
+/** 兼容旧的本地存储（以前存的是「小华 / 哥哥」这类名字） */
+const roleFromStored = (stored: string): IdentityRole | '' => {
+  if (stored === 'main' || stored === 'partner') return stored
+  if (stored === siteConfig.mainName) return 'main'
+  if (stored === siteConfig.partnerName) return 'partner'
+  if ((siteConfig.legacyMainNames as readonly string[]).includes(stored)) return 'main'
+  return ''
+}
+
+export const myRole = ref<IdentityRole | ''>(roleFromStored(localStorage.getItem(NAME_KEY) || ''))
+export const myName = computed(() => {
+  if (myRole.value === 'main') return siteConfig.mainName
+  if (myRole.value === 'partner') return siteConfig.partnerName
+  return ''
+})
+export const setMyName = (role: IdentityRole) => {
+  myRole.value = role
+  localStorage.setItem(NAME_KEY, role)
   // 选好身份后立刻把在线心跳发出去
   wake()
 }
@@ -231,6 +248,7 @@ export const useTogether = () => {
     ready,
     lastError,
     deviceId,
+    myRole,
     myName,
     setMyName,
     moonClaim,

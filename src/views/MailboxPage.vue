@@ -7,6 +7,7 @@ import WriteLetterModal from '@/components/WriteLetterModal.vue';
 import LetterDetail from '@/components/LetterDetail.vue';
 import { useSupabaseStories } from '@/composables/useSupabaseStories';
 import type { Letter } from '@/composables/useSupabaseStories';
+import { siteTitle } from '@/config/site';
 const router = useRouter();
 const { letters, fetchLetters, addLetter, init } = useSupabaseStories();
 const showContent = ref(false);
@@ -137,7 +138,7 @@ onMounted(async () => {
       <!-- 页脚 -->
       <footer class="max-w-4xl mx-auto pt-8 pb-4 text-center">
         <p class="text-night-600 text-xs tracking-widest">
-          小华星空广播站 · 时光信箱
+          {{ siteTitle }} · 时光信箱
         </p>
         <p class="text-night-700 text-xs mt-2">
           愿你的每封信都有回音 🌙

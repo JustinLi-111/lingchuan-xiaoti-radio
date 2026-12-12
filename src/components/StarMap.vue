@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { ZoomIn, ZoomOut, Maximize2, X, Play } from 'lucide-vue-next'
 import { useTogether } from '@/composables/useTogether'
+import { displayName } from '@/config/site'
 import type { Story } from '@/composables/useSupabaseStories'
 
 const props = defineProps<{ stories: Story[] }>()
@@ -191,7 +192,7 @@ const gazeMark = computed(() => {
   if (!g) return null
   const star = mapData.value.stars.find((s) => s.story.id === g.starId)
   if (!star) return null
-  return { x: star.x, y: star.y, text: `${g.byName}在看这` }
+  return { x: star.x, y: star.y, text: `${displayName(g.byName)}在看这` }
 })
 
 let gazeTimer: number | null = null

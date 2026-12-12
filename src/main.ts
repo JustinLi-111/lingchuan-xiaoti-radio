@@ -3,6 +3,10 @@ import './style.css'
 import App from './App.vue'
 import router from './router'
 import vReveal from './directives/reveal'
+import { siteTitle } from './config/site'
+
+// 页面标题同样取自站点主体配置
+document.title = siteTitle
 
 // 创建Vue应用实例
 const app = createApp(App)

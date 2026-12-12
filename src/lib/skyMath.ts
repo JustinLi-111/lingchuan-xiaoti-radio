@@ -2,9 +2,11 @@
 // 精度约 ±1°，对一片装饰性夜空来说足够真实
 
 export const OBSERVER = {
-  name: '西安 · 未央',
-  latitude: 34.35,
-  longitude: 108.94,
+  name: '廊坊 · 河北工大',
+  city: '廊坊',
+  // 河北工业大学廊坊校区（河北省廊坊市广阳区新华路）
+  latitude: 39.5457,
+  longitude: 116.7027,
   timezone: 'Asia/Shanghai',
 }
 

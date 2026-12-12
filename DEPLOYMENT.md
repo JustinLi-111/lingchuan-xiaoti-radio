@@ -366,7 +366,7 @@ CREATE POLICY "Allow public upload" ON storage.objects
 ## 📱 分享给彤彤
 
 把网址发给她：
-- 她输入入场密码 `zhulaoshi` 进入
+- 她输入入场密码 `lingyu` 进入
 - 她可以收听故事、查看往期、发表评论
 - 她无法上传或删除故事（除非知道管理员密码）
 

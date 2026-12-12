@@ -145,7 +145,7 @@ const skyStatus = computed(() => {
             <div class="card-head">
               <span class="flex items-center gap-2">
                 <CloudRain class="w-4 h-4 text-warm-400" />
-                <span>未央天气实况</span>
+                <span>{{ OBSERVER.city }}天气实况</span>
               </span>
               <span class="text-[10px] text-night-500">{{ fetchedAt }}</span>
             </div>
@@ -172,7 +172,7 @@ const skyStatus = computed(() => {
               </button>
               <a
                 class="action"
-                href="https://open-meteo.com/en/docs?latitude=34.35&longitude=108.94&current=temperature_2m,cloud_cover,precipitation,weather_code"
+                :href="`https://open-meteo.com/en/docs?latitude=${OBSERVER.latitude}&longitude=${OBSERVER.longitude}&current=temperature_2m,cloud_cover,precipitation,weather_code`"
                 target="_blank"
                 rel="noopener"
               >

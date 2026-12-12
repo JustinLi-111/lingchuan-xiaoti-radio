@@ -3,7 +3,8 @@ import { computed, ref, onMounted, watch } from 'vue'
 import { X, MessageCircle, Send, Sparkles, Trash2 } from 'lucide-vue-next'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
 import type { Letter, LetterComment } from '@/composables/useSupabaseStories'
-import { LINGCHUAN_AVATAR, XIAOHUA_AVATAR } from '@/lib/avatar'
+import { PARTNER_AVATAR, MAIN_AVATAR } from '@/lib/avatar'
+import { siteConfig, displayName } from '@/config/site'
 
 const props = defineProps<{
   letter: Letter
@@ -44,8 +45,8 @@ const handleSubmitComment = async () => {
   
   isSubmitting.value = true
   
-  const author = isAdmin.value ? '灵川' : '小华'
-  const avatar = isAdmin.value ? LINGCHUAN_AVATAR : XIAOHUA_AVATAR
+  const author = isAdmin.value ? siteConfig.adminName : siteConfig.mainName
+  const avatar = isAdmin.value ? PARTNER_AVATAR : MAIN_AVATAR
   const result = await submitLetterComment(
     props.letter.id,
     '',
@@ -96,7 +97,7 @@ const handleClose = () => {
                   :alt="letter.author"
                   class="w-6 h-6 rounded-full object-cover"
                 />
-                <span class="text-warm-600 text-sm">{{ letter.author || '小华' }}</span>
+                <span class="text-warm-600 text-sm">{{ displayName(letter.author) }}</span>
               </div>
               <p class="text-night-400 text-xs tracking-wider mb-1">{{ letter.date }}</p>
               <h2 class="font-serif text-lg md:text-xl text-night-900">{{ letter.title }}</h2>
@@ -177,14 +178,14 @@ const handleClose = () => {
                   <div class="flex items-start gap-3">
                     <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
                       <img
-                        :src="comment.avatar || XIAOHUA_AVATAR"
+                        :src="comment.avatar || MAIN_AVATAR"
                         :alt="comment.author"
                         class="w-full h-full object-cover"
                       />
                     </div>
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-2 mb-1">
-                        <span class="text-warm-600 text-sm font-medium">{{ comment.author || '小华' }}</span>
+                        <span class="text-warm-600 text-sm font-medium">{{ displayName(comment.author) }}</span>
                         <span class="text-night-400 text-xs">{{ comment.createdAt }}</span>
                       </div>
                       <p class="text-night-700 text-sm leading-relaxed">

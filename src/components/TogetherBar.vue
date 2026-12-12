@@ -3,11 +3,13 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Headphones, Moon } from 'lucide-vue-next'
 import { useTogether } from '@/composables/useTogether'
 import { findRiseSet } from '@/lib/skyMath'
+import { siteConfig, displayName } from '@/config/site'
 
 const {
   ready,
   lastError,
   deviceId,
+  myRole,
   myName,
   setMyName,
   moonClaim,
@@ -54,21 +56,21 @@ const moonWindowOpen = computed(() => {
 
 /* ---------- 在线陪伴提示 ---------- */
 const companionText = computed(() => {
-  const partner = partnerName.value
+  const partner = displayName(partnerName.value)
   if (!partnerOnline.value) {
-    if (myName.value === '小华') return '等哥哥上线'
-    if (myName.value === '哥哥') return '等小华上线'
+    if (myRole.value === 'main') return `等${siteConfig.partnerName}上线`
+    if (myRole.value === 'partner') return `等${siteConfig.mainName}上线`
     return '等对方上线'
   }
-  if (myName.value === '小华') return `${partner || '哥哥'}在线，在陪小华听`
-  return `${partner || '小华'}在线`
+  if (myRole.value === 'main') return `${partner || siteConfig.partnerName}在线，在陪${siteConfig.mainName}听`
+  return `${partner || siteConfig.mainName}在线`
 })
 
 /* ---------- 抢月亮 ---------- */
 const moonOwner = computed(() => {
   const c = moonClaim.value
   if (!c) return null
-  return { name: c.byName, mine: c.by === deviceId, day: new Date(c.at) }
+  return { name: displayName(c.byName), mine: c.by === deviceId, day: new Date(c.at) }
 })
 
 const claim = async () => {
@@ -94,8 +96,8 @@ const claim = async () => {
       <!-- 身份选择 -->
       <div v-if="!myName" class="tb-ident">
         <span class="tb-ident-label">你是</span>
-        <button class="tb-chip" @click="setMyName('小华')">小华</button>
-        <button class="tb-chip" @click="setMyName('哥哥')">哥哥</button>
+        <button class="tb-chip" @click="setMyName('main')">{{ siteConfig.mainName }}</button>
+        <button class="tb-chip" @click="setMyName('partner')">{{ siteConfig.partnerName }}</button>
       </div>
 
       <template v-else>

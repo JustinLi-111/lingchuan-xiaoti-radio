@@ -4,7 +4,8 @@ import { X, Send, Feather } from 'lucide-vue-next'
 import { useStarrySky } from '@/composables/useStarrySky'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
 import type { Letter } from '@/composables/useSupabaseStories'
-import { LINGCHUAN_AVATAR, XIAOHUA_AVATAR } from '@/lib/avatar'
+import { PARTNER_AVATAR, MAIN_AVATAR } from '@/lib/avatar'
+import { siteConfig } from '@/config/site'
 
 const props = defineProps<{
   visible: boolean
@@ -39,8 +40,8 @@ const handleSubmit = async () => {
   isSubmitting.value = true
   
   try {
-    const author = isAdmin.value ? '灵川' : '小华'
-    const avatar = isAdmin.value ? LINGCHUAN_AVATAR : XIAOHUA_AVATAR
+    const author = isAdmin.value ? siteConfig.adminName : siteConfig.mainName
+    const avatar = isAdmin.value ? PARTNER_AVATAR : MAIN_AVATAR
     const letter = await addLetter(title.value, content.value, author, avatar)
     if (letter) {
       showSuccess.value = true

@@ -3,8 +3,9 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Lock, Sparkles, ArrowRight } from 'lucide-vue-next'
 import { useStarrySky } from '@/composables/useStarrySky'
+import { siteConfig, siteTitle } from '@/config/site'
 
-const ENTRY_PASSWORD = import.meta.env.VITE_ENTRY_PASSWORD || 'zhulaoshi'
+const ENTRY_PASSWORD = siteConfig.entryPassword
 
 const router = useRouter()
 const { setDim, requestShootingStar } = useStarrySky()
@@ -88,7 +89,7 @@ onUnmounted(() => {
         <div class="flex items-center justify-center gap-3 mt-4 mb-3">
           <Sparkles class="w-5 h-5 text-warm-300/80 animate-pulse" />
           <h1 class="font-serif text-[26px] md:text-3xl font-light text-warm-100 tracking-[0.28em]">
-            小华星空广播站
+            {{ siteTitle }}
           </h1>
           <Sparkles class="w-5 h-5 text-warm-300/80 animate-pulse" />
         </div>
