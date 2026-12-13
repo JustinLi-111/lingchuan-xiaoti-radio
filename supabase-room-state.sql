@@ -1,11 +1,11 @@
 -- ============================================
 -- 双人实时互动：房间状态表
 -- 请在 Supabase 控制台 → SQL Editor 中执行本文件
--- 支撑三个玩法：一起听（同步播放）、抢月亮、望远镜光点
+-- 支撑星图望远镜光点（对方正在看哪颗星）
 -- ============================================
 
 CREATE TABLE IF NOT EXISTS public.room_state (
-    key TEXT PRIMARY KEY,                                  -- 状态键：listen / moon:YYYY-MM-DD / gaze / who:设备ID
+    key TEXT PRIMARY KEY,                                  -- 状态键：gaze
     payload JSONB NOT NULL DEFAULT '{}'::JSONB,            -- 状态内容
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()          -- 最后更新时间（同时作为服务端基准时钟）
 );

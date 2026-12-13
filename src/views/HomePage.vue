@@ -6,7 +6,6 @@ import NavBar from '@/components/NavBar.vue'
 import AudioPlayer from '@/components/AudioPlayer.vue'
 import CommentSection from '@/components/CommentSection.vue'
 import UploadStoryModal from '@/components/UploadStoryModal.vue'
-import TogetherBar from '@/components/TogetherBar.vue'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
 import { siteConfig, siteTitle } from '@/config/site'
 
@@ -111,11 +110,6 @@ onMounted(async () => {
           </div>
           
           <AudioPlayer :story="currentStory" />
-
-          <!-- 双人互动：一起听 / 抢月亮 -->
-          <div class="mt-10">
-            <TogetherBar />
-          </div>
         </section>
         
         <!-- 晚安语区域 -->
