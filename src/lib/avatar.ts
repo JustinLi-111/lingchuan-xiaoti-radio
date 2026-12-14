@@ -7,6 +7,8 @@ export const MAIN_AVATAR = siteConfig.mainAvatar
 // 数据库里已经存下的旧头像路径（含 URL 编码写法），读取时统一换成新头像
 export function normalizeAvatar(avatar?: string | null): string {
   if (!avatar) return ''
-  const legacy = siteConfig.legacyMainAvatars as readonly string[]
-  return legacy.includes(avatar.trim()) ? MAIN_AVATAR : avatar
+  const raw = avatar.trim()
+  if ((siteConfig.legacyMainAvatars as readonly string[]).includes(raw)) return MAIN_AVATAR
+  if ((siteConfig.legacyPartnerAvatars as readonly string[]).includes(raw)) return PARTNER_AVATAR
+  return avatar
 }

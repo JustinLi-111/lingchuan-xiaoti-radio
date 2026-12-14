@@ -18,19 +18,23 @@ export const siteConfig = {
   entryPassword: 'lingyu',
 
   /** 主体人物头像 */
-  mainAvatar: '/22ac9f2d01f7211efc1f5d39a76f8e0c.jpg',
+  mainAvatar: '/avatar-main.jpeg',
 
   /** 对方（管理员）头像 */
-  partnerAvatar: '/f52d1b93b90d9a847ca9761205376327.jpg',
+  partnerAvatar: '/avatar-admin.jpg',
 
   /**
    * 历史头像路径（含 URL 编码写法），
    * 读取数据库里的旧数据时自动换成上面当前的头像
    */
   legacyMainAvatars: [
+    '/22ac9f2d01f7211efc1f5d39a76f8e0c.jpg',
     '/微信图片_2026-08-06_121603_195.jpg',
     '/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_2026-08-06_121603_195.jpg',
   ],
+
+  /** 历史的管理员头像路径，读取旧数据时自动换成新的管理员头像 */
+  legacyPartnerAvatars: ['/f52d1b93b90d9a847ca9761205376327.jpg'],
 
   /**
    * 历史主体人物称呼，
