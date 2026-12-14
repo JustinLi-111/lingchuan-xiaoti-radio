@@ -230,7 +230,7 @@ onMounted(async () => {
     <div v-if="showEasterEgg" class="easter-egg-modal" @click="showEasterEgg = false">
       <div class="modal-content" @click.stop>
         <div class="star-icon">✦</div>
-        <p class="easter-text">哇小狗这么厉害这么有探索<br />恭喜小狗找到彩蛋<br />凭此截图找哥哥定制一个图片看哦</p>
+        <p class="easter-text">小语宝宝这么厉害，恭喜小语宝宝！<br />你发现了霖霖准备的彩蛋！<br />可以让宝宝定制小照片小视频小礼物之类的...<br />无限制全满足❤️</p>
         <button @click="showEasterEgg = false" class="close-btn">关闭</button>
       </div>
     </div>

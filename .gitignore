@@ -23,3 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 .vite
+
+# 本地批处理/校验脚本（不部署到线上）
+batch-upload.mjs
+_*.mjs
+
+# 原始录音素材，不入库
+/录音/
