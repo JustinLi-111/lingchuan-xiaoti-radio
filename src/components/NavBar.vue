@@ -36,9 +36,14 @@ const goMailbox = () => {
     router.push('/mailbox')
   }
 
-  const goMoments = () => {
+const goMoments = () => {
     router.push('/moments')
   }
+
+// Logo 点击进入使用说明页（静态页，部署在 public/guide.html）
+const openGuide = () => {
+  window.location.href = '/guide.html'
+}
 
   const logout = () => {
   sessionStorage.removeItem('starryEntry')
@@ -112,7 +117,8 @@ onMounted(() => {
     <div class="nav-shell max-w-4xl mx-auto flex items-center justify-between gap-2">
       <!-- Logo -->
       <button 
-        @click="goHome"
+        @click="openGuide"
+        title="使用说明"
         class="flex items-center gap-2 group px-2 py-1.5 rounded-xl"
       >
         <Sparkles class="w-5 h-5 text-warm-400 group-hover:text-warm-300 transition-colors duration-300" />
