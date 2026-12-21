@@ -40,9 +40,9 @@ const goMoments = () => {
     router.push('/moments')
   }
 
-// Logo 点击进入使用说明页（静态页，部署在 public/guide.html）
+// Logo 点击进入使用说明页（静态页，部署后地址为 /guide）
 const openGuide = () => {
-  window.location.href = '/guide.html'
+  window.location.href = '/guide'
 }
 
   const logout = () => {
