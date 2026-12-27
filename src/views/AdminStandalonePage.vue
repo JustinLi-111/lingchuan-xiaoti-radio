@@ -159,7 +159,7 @@ const handleDelete = async (id: number) => {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col">
+  <div class="relative z-10 min-h-screen flex flex-col">
     <!-- 未登录：密码门 -->
     <div
       v-if="!loggedIn"
@@ -173,8 +173,11 @@ const handleDelete = async (id: number) => {
 
         <div class="space-y-5">
           <input
+            id="admin-password"
+            name="admin-password"
             v-model="password"
             type="password"
+            autocomplete="current-password"
             placeholder="管理员密码"
             class="w-full px-5 py-4 rounded-2xl bg-night-800/60 border border-night-700/50 text-warm-50 placeholder-night-500 focus:outline-none focus:border-warm-500/50 focus:ring-2 focus:ring-warm-500/20 transition-all"
             @keyup.enter="login"
