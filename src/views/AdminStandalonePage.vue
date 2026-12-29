@@ -1,18 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { Upload, Music, FileAudio, Check, LogOut, ArrowLeft, Trash2 } from 'lucide-vue-next'
+import { Upload, Music, FileAudio, Check, ArrowLeft, Trash2 } from 'lucide-vue-next'
 import { useSupabaseStories } from '@/composables/useSupabaseStories'
 import { supabase } from '@/lib/supabase'
 
 const { stories, fetchStories, addStory, deleteStory } = useSupabaseStories()
-
-const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'adminxiaoti'
-const REMEMBER_KEY = 'starry_admin_remember'
-
-const loggedIn = ref(false)
-const password = ref('')
-const passwordError = ref('')
-const remember = ref(true)
 
 // ---------- 上传表单 ----------
 const title = ref('')
@@ -26,31 +18,8 @@ const showSuccess = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
 onMounted(() => {
-  if (localStorage.getItem(REMEMBER_KEY) === 'true') {
-    loggedIn.value = true
-    fetchStories()
-  }
+  fetchStories()
 })
-
-const login = () => {
-  if (password.value === ADMIN_PASSWORD) {
-    loggedIn.value = true
-    if (remember.value) {
-      localStorage.setItem(REMEMBER_KEY, 'true')
-    }
-    passwordError.value = ''
-    fetchStories()
-  } else {
-    passwordError.value = '密码不对'
-  }
-}
-
-const logout = () => {
-  loggedIn.value = false
-  localStorage.removeItem(REMEMBER_KEY)
-  password.value = ''
-  resetForm()
-}
 
 // ---------- 文件处理 ----------
 const handleFileSelect = (file: File) => {
@@ -160,74 +129,20 @@ const handleDelete = async (id: number) => {
 
 <template>
   <div class="relative z-10 min-h-screen flex flex-col">
-    <!-- 未登录：密码门 -->
-    <div
-      v-if="!loggedIn"
-      class="flex-1 flex items-center justify-center p-6"
-    >
-      <div class="w-full max-w-sm">
-        <div class="text-center mb-10">
-          <p class="text-[10px] tracking-[0.4em] text-warm-400/70 mb-3">ADMIN</p>
-          <h1 class="font-serif text-2xl text-warm-100 tracking-wide">小语星空 · 管理后台</h1>
-        </div>
-
-        <div class="space-y-5">
-          <input
-            id="admin-password"
-            name="admin-password"
-            v-model="password"
-            type="password"
-            autocomplete="current-password"
-            placeholder="管理员密码"
-            class="w-full px-5 py-4 rounded-2xl bg-night-800/60 border border-night-700/50 text-warm-50 placeholder-night-500 focus:outline-none focus:border-warm-500/50 focus:ring-2 focus:ring-warm-500/20 transition-all"
-            @keyup.enter="login"
-          />
-
-          <p v-if="passwordError" class="text-center text-red-400/80 text-sm">{{ passwordError }}</p>
-
-          <label class="flex items-center gap-2 justify-center cursor-pointer select-none">
-            <input v-model="remember" type="checkbox" class="accent-warm-500 w-4 h-4" />
-            <span class="text-night-400 text-sm">记住我，下次直接进</span>
-          </label>
-
-          <button
-            class="w-full py-4 rounded-2xl bg-gradient-to-r from-warm-500 to-warm-600 text-white font-medium tracking-wider hover:from-warm-400 hover:to-warm-500 transition-all"
-            @click="login"
-          >
-            进入
-          </button>
-        </div>
-
-        <div class="text-center mt-8">
-          <a href="/" class="text-night-500 text-xs hover:text-warm-300 transition-colors">返回站点</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 已登录：管理界面 -->
-    <div v-else class="flex-1 w-full max-w-2xl mx-auto px-5 py-8 sm:py-12">
+    <div class="flex-1 w-full max-w-2xl mx-auto px-5 py-8 sm:py-12">
       <!-- 顶栏 -->
       <div class="flex items-center justify-between mb-10">
         <div>
           <p class="text-[10px] tracking-[0.4em] text-warm-400/70">ADMIN</p>
           <h1 class="font-serif text-2xl text-warm-100 mt-1">管理后台</h1>
         </div>
-        <div class="flex items-center gap-2">
-          <a
-            href="/"
-            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-night-400 text-xs hover:text-warm-300 hover:bg-white/5 transition"
-          >
-            <ArrowLeft class="w-3.5 h-3.5" />
-            返回站点
-          </a>
-          <button
-            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-night-400 text-xs hover:text-red-400 hover:bg-white/5 transition"
-            @click="logout"
-          >
-            <LogOut class="w-3.5 h-3.5" />
-            退出
-          </button>
-        </div>
+        <a
+          href="/"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-night-400 text-xs hover:text-warm-300 hover:bg-white/5 transition"
+        >
+          <ArrowLeft class="w-3.5 h-3.5" />
+          返回站点
+        </a>
       </div>
 
       <!-- 上传卡片 -->
